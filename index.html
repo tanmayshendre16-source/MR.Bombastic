@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<!-- saved from url=(0087)file:///C:/Users/asus/Downloads/TANNMAY/The%20Bombastic%20Library%20new.html#collection -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Bombastic’s Library</title>
+<meta name="claude:search" content="A library management demo site called The Bombastic’s Library. Browse a collection of books by section, add new books, search by title or author, open a book, and record who borrowed it and when it is due. It has a bold dark and gold look, similar to a Starlit Library style catalogue app.">
+<style>
+:root{--bg:#fbf5e9;--card:#fff;--ink:#1d1630;--muted:#6b6280;--line:#e6dcc8;--accent:#c2410c;--gold:#b7791f;--hero:#2a1450;--hero-ink:#fff4dc;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#120b22;--card:#1d1433;--ink:#f6ecd6;--muted:#a79bc2;--line:#33264f;--accent:#ff8a3d;--gold:#f5c04a;--hero:#2a1450;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#120b22;--card:#1d1433;--ink:#f6ecd6;--muted:#a79bc2;--line:#33264f;--accent:#ff8a3d;--gold:#f5c04a;--hero:#2a1450;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,"Times New Roman",serif;line-height:1.5}
+h1,h2,h3,h4,.eyebrow,.btn,nav a,th,.stat small{font-family:"Trebuchet MS",system-ui,sans-serif}
+em{color:var(--accent);font-style:italic}
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:12px 5vw;background:var(--bg);border-bottom:1px solid var(--line)}
+.logo{font:800 18px "Trebuchet MS",sans-serif;letter-spacing:.08em;color:var(--ink);text-decoration:none}.logo small{color:var(--gold);font-weight:600}
+nav{display:flex;gap:16px;margin-left:auto}nav a{color:var(--muted);text-decoration:none;font-size:14px}nav a:hover{color:var(--accent)}
+.btn{border:0;background:var(--accent);color:#fff;padding:10px 18px;border-radius:99px;font-weight:700;font-size:14px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}.btn.sm{padding:6px 12px;font-size:12px}
+.hero{background:radial-gradient(circle at 80% 20%,#6d2fa8 0,transparent 45%),var(--hero);color:var(--hero-ink);padding:9vh 5vw;display:grid;grid-template-columns:1.2fr 1fr;gap:30px;align-items:center}
+.hero h1{font-size:clamp(36px,6vw,68px);line-height:1.05;margin:8px 0}.hero em{color:#ffb866}
+.eyebrow{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:700;margin:0}
+.hero p{max-width:46ch}.stack{display:flex;justify-content:center}
+.books3{display:flex;gap:10px;transform:rotate(-6deg)}.books3 i{width:62px;height:210px;border-radius:6px 6px 3px 3px;box-shadow:0 10px 24px #0006}
+.books3 i:nth-child(1){background:#ef4444}.books3 i:nth-child(2){background:#f5c04a;height:240px}.books3 i:nth-child(3){background:#22d3ee;height:190px}.books3 i:nth-child(4){background:#a855f7;height:225px}
+.stats{display:flex;flex-wrap:wrap;justify-content:center;gap:5vw;padding:26px 5vw;border-bottom:1px solid var(--line)}
+.stat{text-align:center}.stat b{display:block;font:800 34px "Trebuchet MS",sans-serif;color:var(--accent)}.stat small{letter-spacing:.14em;color:var(--muted)}
+section.pad{padding:48px 5vw}
+.head{display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:14px}.head h2{font-size:clamp(26px,4vw,40px);margin:4px 0}
+input,select{font:inherit;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);width:100%}
+#search{max-width:300px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:7px 14px;border-radius:99px;cursor:pointer;font:600 13px "Trebuchet MS",sans-serif}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.genre-h{display:flex;justify-content:space-between;border-bottom:2px solid var(--line);margin:28px 0 14px}.genre-h h3{margin:0}.genre-h span{color:var(--muted);font-size:12px;letter-spacing:.15em}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;cursor:pointer;text-align:left;color:var(--ink);font:inherit;transition:transform .15s}.card:hover{transform:translateY(-4px)}
+.cover{height:150px;border-radius:8px;display:flex;align-items:flex-end;padding:10px;color:#fff;font:800 15px/1.15 "Trebuchet MS",sans-serif;text-shadow:0 1px 4px #0008}
+.card h4{margin:10px 0 2px;font-size:15px}.au{font-size:13px;color:var(--muted)}.foot{display:flex;justify-content:space-between;margin-top:8px;font-size:12px;color:var(--gold);font-weight:700}
+.out{color:var(--accent)}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card);margin-top:18px}
+table{border-collapse:collapse;width:100%;min-width:640px}th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line);font-size:14px}th{font-size:11px;letter-spacing:.15em;color:var(--muted)}
+.pill{padding:3px 10px;border-radius:99px;font-size:12px;font-weight:700;background:#f5c04a33;color:var(--gold)}.pill.late{background:#ef444433;color:#ef4444}.pill.ok{background:#22c55e33;color:#16a34a}
+.empty{padding:22px;text-align:center;color:var(--muted)}
+.closing{background:var(--hero);color:var(--hero-ink);text-align:center;padding:60px 5vw}.closing h2{font-size:clamp(28px,5vw,48px)}.closing em{color:#ffb866}
+footer{text-align:center;padding:22px;color:var(--muted);font-size:12px;letter-spacing:.15em}
+dialog{border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);width:min(440px,92vw);padding:24px}
+dialog::backdrop{background:#000a}dialog label{display:block;margin:12px 0 0;font-size:13px;font-weight:700}dialog .btn{margin-top:16px}
+.x{position:absolute;right:12px;top:8px;background:none;border:0;font-size:26px;color:var(--muted);cursor:pointer}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,80px);background:var(--ink);color:var(--bg);padding:10px 20px;border-radius:99px;transition:.3s;font-size:14px;z-index:20}.toast.on{transform:translate(-50%,0)}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.stack{display:none}nav{display:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="file:///C:/Users/asus/Downloads/TANNMAY/The%20Bombastic%20Library%20new.html#home">✦ BOMBASTIC’S <small>LIBRARY</small></a>
+  <nav><a href="file:///C:/Users/asus/Downloads/TANNMAY/The%20Bombastic%20Library%20new.html#home">Home</a><a href="file:///C:/Users/asus/Downloads/TANNMAY/The%20Bombastic%20Library%20new.html#collection">Books</a><a href="file:///C:/Users/asus/Downloads/TANNMAY/The%20Bombastic%20Library%20new.html#records">Borrowing records</a></nav>
+  <button class="btn" id="b1">＋ Borrow a book</button>
+  <button class="btn ghost" id="bAdd">📚Add a New Book</button>
+  <button class="btn ghost" id="who">Sign in</button>
+</header>
+
+<section class="hero" id="home">
+  <div>
+    <p class="eyebrow">Big stories. Loud ideas.</p>
+    <h1>Find your next<br><em>bombastic read.</em></h1>
+    <p>Comics, history, science, scary tales and quiet wisdom, all on one shelf. Pick a book, borrow it, and keep track of it here.</p>
+    <a class="btn" href="file:///C:/Users/asus/Downloads/TANNMAY/The%20Bombastic%20Library%20new.html#collection" style="text-decoration:none;display:inline-block">Explore the books ↘</a>
+  </div>
+  <div class="stack"><div class="books3" 📚=""><i></i><i></i><i></i><i></i></div></div>
+</section>
+
+<div class="stats">
+  <div class="stat"><b id="sT">23</b><small>BOOKS IN COLLECTION</small></div>
+  <div class="stat"><b id="sA">22</b><small>READY TO BORROW</small></div>
+  <div class="stat"><b id="sL">1</b><small>ON LOAN NOW</small></div>
+</div>
+
+<section class="pad" id="collection">
+  <div class="head"><div><p class="eyebrow">The collection</p><h2>Choose a <em>section.</em></h2></div><input id="search" type="search" placeholder="Search title or author…"></div>
+  <div class="filters" id="filters"><button class="chip on" data-c="All">All</button><button class="chip " data-c="Comics &amp; Humor">Comics &amp; Humor</button><button class="chip " data-c="History">History</button><button class="chip " data-c="Technology &amp; Science">Technology &amp; Science</button><button class="chip " data-c="Health &amp; Fitness">Health &amp; Fitness</button><button class="chip " data-c="Self-development">Self-development</button><button class="chip " data-c="Horror">Horror</button><button class="chip " data-c="Fiction">Fiction</button><button class="chip " data-c="RAP">RAP</button></div>
+  <div id="shelves"><div class="genre-h"><h3>Comics &amp; Humor</h3><span>4 BOOKS</span></div><div class="grid"><button class="card" data-i="0"><div class="cover" style="background:linear-gradient(150deg,hsl(10 70% 45%),hsl(50 65% 28%))">Chacha Chaudhary</div><h4>Chacha Chaudhary</h4><div class="au">by Pran Kumar Sharma</div><div class="foot"><span class="">Available</span><span>OPEN ↗</span></div></button><button class="card" data-i="1"><div class="cover" style="background:linear-gradient(150deg,hsl(10 70% 45%),hsl(50 65% 28%))">Amar Chitra Katha</div><h4>Amar Chitra Katha</h4><div class="au">by Anant Pai &amp; ACK Editors</div><div class="foot"><span class="">Available</span><span>OPEN ↗</span></div></button><button class="card" data-i="2"><div class="cover" style="background:linear-gradient(150deg,hsl(10 70% 45%),hsl(50 65% 28%))">The Panchatantra</div><h4>The Panchatantra</h4><div class="au">by Vishnu Sharma</div><div class="foot"><span class="">Available</span><span>OPEN ↗</span></div></button><button class="card" data-i="3"><div class="cover" style="background:linear-gradient(150deg,hsl(10 70% 45%),hsl(50 65% 28%))">Malgudi Days</div><h4>Malgudi Days</h4><div class="au">by R. K. Narayan</div><div class="foot"><span class="">Available</span><span>OPEN ↗</span></div></button></div><div class="genre-h"><h3>History</h3><span>4 BOOKS</span></div><div class="grid"><button class="card" data-i="4"><div class="cover" style="background:linear-gradient(150deg,hsl(57 70% 45%),hsl(97 65% 28%))">Discovery of India</div><h4>Discovery of India</h4><div class="au">by Jawaharlal Nehru</div><div class="foot"><span class="">Available</span><span>OPEN ↗</span></div></button><button class="card" data-i="5"><div class="cover" style="background:linear-gradient(150deg,hsl(57 70% 45%),hsl(97 65% 28%))">India After Gandhi</div><h4>India After Gandhi</h4><div class="au">by Ramachandra Guha</div><div class="foot"><span class="">Available</span><span>OPEN ↗</span></div></button><button class="card" data-i="6"><div class="cover" style="background:linear-gradient(150deg,hsl(57 70% 45%),hsl(97 65% 28%))">Ancient India</div><h4>Ancient India</h4><div class="au">by Romila Thapar</div><div class="foot"><span class="">Available</span><span>OPEN ↗</span></div></button><button class="card" data-i="7"><div class="cover" style="background:linear-gradient(150deg,hsl(57 70% 45%),hsl(97 65% 28%))">An Era of Darkness</div><h4>An Era of Darkness</h4><div class="au">by Shashi Tharoor</div><div class="foot"><span class="">Available</span><span>OPEN ↗</span></div></button></div><div class="genre-h"><h3>Technology &amp; Science</h3><span>3 BOOKS</span></div><div class="grid"><button class="card" data-i="8"><div class="cover" style="background:linear-gradient(150deg,hsl(104 70% 45%),hsl(144 65% 28%))">Wings of Fire</div><h4>Wings of Fire</h4><div class="au">by A. P. J. Abdul Kalam</div><div class="foot"><span class="">Available</span><span>OPEN ↗</span></div></button><button class="card" data-i="9"><div class="cover" style="background:linear-gradient(150deg,hsl(104 70% 45%),hsl(144 65% 28%))">Imagining India</div><h4>Imagining India</h4><div class="au">by Nandan Nilekani</div><div class="foot"><span class="">Available</span><span>OPEN ↗</span></div></button><button class="card" data-i="10"><div class="cover" style="background:linear-gradient(150deg,hsl(104 70% 45%),hsl(144 65% 28%))">The Man Who Knew Infinity</div><h4>The Man Who Knew Infinity</h4><div class="au">by Robert Kanigel</div><div class="foot"><span class="">Available</span><span>OPEN ↗</span></div></button></div><div class="genre-h"><h3>Health &amp; Fitness</h3><span>2 BOOKS</span></div><div class="grid"><button class="card" data-i="11"><div class="cover" style="background:linear-gradient(150deg,hsl(151 70% 45%),hsl(191 65% 28%))">Light on Yoga</div><h4>Light on Yoga</h4><div class="au">by B. K. S. Iyengar</div><div class="foot"><span class="">Available</span><span>OPEN ↗</span></div></button><button class="card" data-i="12"><div class="cover" style="background:linear-gradient(150deg,hsl(151 70% 45%),hsl(191 65% 28%))">Yoga Sutras of Patanjali</div><h4>Yoga Sutras of Patanjali</h4><div class="au">by Patanjali</div><div class="foot"><span class="">Available</span><span>OPEN ↗</span></div></button></div><div class="genre-h"><h3>Self-development</h3><span>3 BOOKS</span></div><div class="grid"><button class="card" data-i="13"><div class="cover" style="background:linear-gradient(150deg,hsl(198 70% 45%),hsl(238 65% 28%))">Inner Engineering</div><h4>Inner Engineering</h4><div class="au">by Sadhguru</div><div class="foot"><span class="">Available</span><span>OPEN ↗</span></div></button><button class="card" data-i="14"><div class="cover" style="background:linear-gradient(150deg,hsl(198 70% 45%),hsl(238 65% 28%))">The Bhagavad Gita</div><h4>The Bhagavad Gita</h4><div class="au">by Attributed to Vyasa</div><div class="foot"><span class="">Available</span><span>OPEN ↗</span></div></button><button class="card" data-i="15"><div class="cover" style="background:linear-gradient(150deg,hsl(198 70% 45%),hsl(238 65% 28%))">The Art of Stillness</div><h4>The Art of Stillness</h4><div class="au">by Pico Iyer</div><div class="foot"><span class="">Available</span><span>OPEN ↗</span></div></button></div><div class="genre-h"><h3>Horror</h3><span>3 BOOKS</span></div><div class="grid"><button class="card" data-i="16"><div class="cover" style="background:linear-gradient(150deg,hsl(245 70% 45%),hsl(285 65% 28%))">The Shining</div><h4>The Shining</h4><div class="au">by Stephen King</div><div class="foot"><span class="">Available</span><span>OPEN ↗</span></div></button><button class="card" data-i="17"><div class="cover" style="background:linear-gradient(150deg,hsl(245 70% 45%),hsl(285 65% 28%))">Frankenstein</div><h4>Frankenstein</h4><div class="au">by Mary Shelley</div><div class="foot"><span class="">Available</span><span>OPEN ↗</span></div></button><button class="card" data-i="18"><div class="cover" style="background:linear-gradient(150deg,hsl(245 70% 45%),hsl(285 65% 28%))">Dracula</div><h4>Dracula</h4><div class="au">by Bram Stoker</div><div class="foot"><span class="">Available</span><span>OPEN ↗</span></div></button></div><div class="genre-h"><h3>Fiction</h3><span>1 BOOKS</span></div><div class="grid"><button class="card" data-i="19"><div class="cover" style="background:linear-gradient(150deg,hsl(292 70% 45%),hsl(332 65% 28%))">The Midnight Library</div><h4>The Midnight Library</h4><div class="au">by Matt Haig</div><div class="foot"><span class="">Available</span><span>OPEN ↗</span></div></button></div><div class="genre-h"><h3>RAP</h3><span>3 BOOKS</span></div><div class="grid"><button class="card" data-i="20"><div class="cover" style="background:linear-gradient(150deg,hsl(339 70% 45%),hsl(379 65% 28%))">3DRAGS</div><h4>3DRAGS</h4><div class="au">by VICHAR</div><div class="foot"><span class="out">On loan</span><span>OPEN ↗</span></div></button><button class="card" data-i="21"><div class="cover" style="background:linear-gradient(150deg,hsl(339 70% 45%),hsl(379 65% 28%))">OOOG</div><h4>OOOG</h4><div class="au">by DIVINE</div><div class="foot"><span class="">Available</span><span>OPEN ↗</span></div></button><button class="card" data-i="22"><div class="cover" style="background:linear-gradient(150deg,hsl(339 70% 45%),hsl(379 65% 28%))">Nanchaku</div><h4>Nanchaku</h4><div class="au">by Sidhe Maut</div><div class="foot"><span class="">Available</span><span>OPEN ↗</span></div></button></div></div>
+</section>
+
+<section class="pad" id="records">
+  <div class="head"><div><p class="eyebrow">Library activity</p><h2>Borrowing <em>records.</em></h2></div><button class="btn ghost" id="b2">＋ Record a borrow</button></div>
+  <div class="tw"><table><thead><tr><th>BOOK</th><th>STUDENT</th><th>ISSUED BY</th><th>DUE DATE</th><th>STATUS</th><th></th></tr></thead><tbody id="rows"><tr><td>3DRAGS</td><td>Sakshii Singh</td><td>Mr.B</td><td>2027-01-03</td><td><span class="pill ">Borrowed</span></td><td><button class="btn sm" data-r="0">Mark returned</button></td></tr></tbody></table><p class="empty" id="none" style="display: none;">No books borrowed yet.</p></div>
+</section>
+
+<footer>THE BOMBASTIC’S LIBRARY · DEMO · SAVED IN THIS BROWSER</footer><section class="closing"><p class="eyebrow">Your next chapter starts here</p><h2>Open a book.<br><em>Make some noise.</em></h2><button class="btn" id="b3">Borrow a book ↗</button></section>
+
+
+<dialog id="dBook"><button class="x" data-x="">×</button><div id="bookBox"><div class="cover" style="height:170px;background:linear-gradient(150deg,hsl(339 70% 45%),hsl(379 65% 28%))">3DRAGS</div><h2 style="margin:14px 0 2px">3DRAGS</h2><p class="au">by VICHAR · RAP</p><p>This book is on the shelf and ready to borrow.</p><button class="btn" id="go" data-i="20">Borrow this book ↗</button></div></dialog>
+<dialog id="dBorrow"><form id="fB"><button type="button" class="x" data-x="">×</button>
+  <p class="eyebrow">Borrowing record</p><h2 style="margin:4px 0">Start a new <em>chapter.</em></h2>
+  <label>Choose a book<select id="selBook"><option value="0">Chacha Chaudhary</option><option value="1">Amar Chitra Katha</option><option value="2">The Panchatantra</option><option value="3">Malgudi Days</option><option value="4">Discovery of India</option><option value="5">India After Gandhi</option><option value="6">Ancient India</option><option value="7">An Era of Darkness</option><option value="8">Wings of Fire</option><option value="9">Imagining India</option><option value="10">The Man Who Knew Infinity</option><option value="11">Light on Yoga</option><option value="12">Yoga Sutras of Patanjali</option><option value="13">Inner Engineering</option><option value="14">The Bhagavad Gita</option><option value="15">The Art of Stillness</option><option value="16">The Shining</option><option value="17">Frankenstein</option><option value="18">Dracula</option><option value="19">The Midnight Library</option><option value="20">3DRAGS</option><option value="21">OOOG</option><option value="22">Nanchaku</option></select></label>
+  <label>Student name<input id="stu" placeholder="e.g. Aanya Sharma" required=""></label>
+  <label>Issued by<input id="iss" placeholder="Librarian’s name" required=""></label>
+  <label>Due date<input id="due" type="date" required=""></label>
+  <button class="btn">Save borrowing record ↗</button></form></dialog>
+<dialog id="dAdd"><form id="fA"><button type="button" class="x" data-x="">×</button>
+  <p class="eyebrow">New book folder</p><h2 style="margin:4px 0">Add a book to the <em>shelf.</em></h2>
+  <label>Book title<input id="aT" placeholder="e.g. The Hobbit" required=""></label>
+  <label>Author<input id="aA" placeholder="e.g. J. R. R. Tolkien" required=""></label>
+  <label>Section<input id="aC" list="catList" placeholder="Pick one or type a new section" required=""></label><datalist id="catList"><option value="Comics &amp; Humor"></option><option value="History"></option><option value="Technology &amp; Science"></option><option value="Health &amp; Fitness"></option><option value="Self-development"></option><option value="Horror"></option><option value="Fiction"></option><option value="RAP"></option></datalist>
+  <button class="btn">Add to library ↗</button></form></dialog>
+<dialog id="dName"><form id="fN"><button type="button" class="x" data-x="">×</button>
+  <p class="eyebrow">Welcome</p><h2 style="margin:4px 0">Who’s <em>reading?</em></h2>
+  <label>Your name<input id="nm" placeholder="Your name" required=""></label><button class="btn">Enter the library ↗</button></form></dialog>
+<div class="toast" id="toast">Borrowing record saved</div>
+
+<script>
+const B=[["Chacha Chaudhary","Pran Kumar Sharma","Comics & Humor"],["Amar Chitra Katha","Anant Pai & ACK Editors","Comics & Humor"],["The Panchatantra","Vishnu Sharma","Comics & Humor"],["Malgudi Days","R. K. Narayan","Comics & Humor"],
+["Discovery of India","Jawaharlal Nehru","History"],["India After Gandhi","Ramachandra Guha","History"],["Ancient India","Romila Thapar","History"],["An Era of Darkness","Shashi Tharoor","History"],
+["Wings of Fire","A. P. J. Abdul Kalam","Technology & Science"],["Imagining India","Nandan Nilekani","Technology & Science"],["The Man Who Knew Infinity","Robert Kanigel","Technology & Science"],
+["Light on Yoga","B. K. S. Iyengar","Health & Fitness"],["Yoga Sutras of Patanjali","Patanjali","Health & Fitness"],
+["Inner Engineering","Sadhguru","Self-development"],["The Bhagavad Gita","Attributed to Vyasa","Self-development"],["The Art of Stillness","Pico Iyer","Self-development"],
+["The Shining","Stephen King","Horror"],["Frankenstein","Mary Shelley","Horror"],["Dracula","Bram Stoker","Horror"],["The Midnight Library","Matt Haig","Fiction"]];
+let CATS=[],HUE={};function cats(){CATS=[...new Set(B.map(b=>b[2]))];CATS.forEach((c,i)=>HUE[c]=i*47+10)}
+let loans=[],cat="All",q="",user="";
+const $=id=>document.getElementById(id);
+const get=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
+const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+loans=get("bl_loans")||[];user=get("bl_user")||"";
+const mine=get("bl_books")||[];B.push(...mine);cats();
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const out=i=>loans.some(l=>l.b===i&&!l.ret);
+const bg=c=>`linear-gradient(150deg,hsl(${HUE[c]} 70% 45%),hsl(${HUE[c]+40} 65% 28%))`;
+function toast(t){const e=$("toast");e.textContent=t;e.classList.add("on");setTimeout(()=>e.classList.remove("on"),2200)}
+function draw(){
+  $("who").textContent=user?"Sign out · "+user:"Sign in";
+  $("sT").textContent=B.length;const n=B.filter((_,i)=>out(i)).length;$("sL").textContent=n;$("sA").textContent=B.length-n;
+  $("filters").innerHTML=["All",...CATS].map(c=>`<button class="chip ${c===cat?"on":""}" data-c="${esc(c)}">${esc(c)}</button>`).join("");
+  let h="";
+  CATS.filter(c=>cat==="All"||c===cat).forEach(c=>{
+    const l=B.map((b,i)=>[b,i]).filter(([b])=>b[2]===c&&(b[0]+b[1]).toLowerCase().includes(q));
+    if(!l.length)return;
+    h+=`<div class="genre-h"><h3>${esc(c)}</h3><span>${l.length} BOOKS</span></div><div class="grid">`+l.map(([b,i])=>`<button class="card" data-i="${i}"><div class="cover" style="background:${bg(c)}">${esc(b[0])}</div><h4>${esc(b[0])}</h4><div class="au">by ${esc(b[1])}</div><div class="foot"><span class="${out(i)?"out":""}">${out(i)?"On loan":"Available"}</span><span>OPEN ↗</span></div></button>`).join("")+`</div>`;
+  });
+  $("shelves").innerHTML=h||'<p class="empty">No books match your search.</p>';
+  $("none").style.display=loans.length?"none":"block";
+  const today=new Date().toISOString().slice(0,10);
+  $("rows").innerHTML=loans.map((l,k)=>{const late=!l.ret&&l.due<today;
+    return `<tr><td>${esc(B[l.b][0])}</td><td>${esc(l.s)}</td><td>${esc(l.by)}</td><td>${esc(l.due)}</td><td><span class="pill ${l.ret?"ok":late?"late":""}">${l.ret?"Returned":late?"Overdue":"Borrowed"}</span></td><td>${l.ret?"":`<button class="btn sm" data-r="${k}">Mark returned</button>`}</td></tr>`}).join("");
+}
+function openBorrow(i){
+  $("selBook").innerHTML=B.map((b,k)=>`<option value="${k}" ${out(k)?"disabled":""}>${esc(b[0])}${out(k)?" (on loan)":""}</option>`).join("");
+  if(i!=null)$("selBook").value=i;
+  const d=new Date();d.setDate(d.getDate()+14);$("due").value=d.toISOString().slice(0,10);
+  if(user)$("iss").value=user;$("dBorrow").showModal();
+}
+document.addEventListener("click",e=>{
+  const t=e.target;
+  if(t.matches("[data-x]"))t.closest("dialog").close();
+  if(t.matches("dialog"))t.close();
+  const c=t.closest(".chip");if(c){cat=c.dataset.c;draw()}
+  const r=t.closest("[data-r]");if(r){loans[+r.dataset.r].ret=true;put("bl_loans",loans);draw();toast("Book returned")}
+  const k=t.closest(".card");if(k){const i=+k.dataset.i,b=B[i];
+    $("bookBox").innerHTML=`<div class="cover" style="height:170px;background:${bg(b[2])}">${esc(b[0])}</div><h2 style="margin:14px 0 2px">${esc(b[0])}</h2><p class="au">by ${esc(b[1])} · ${esc(b[2])}</p><p>${out(i)?"This book is currently on loan.":"This book is on the shelf and ready to borrow."}</p>${out(i)?"":`<button class="btn" id="go" data-i="${i}">Borrow this book ↗</button>`}`;
+    $("dBook").showModal()}
+  if(t.id==="go"){$("dBook").close();openBorrow(+t.dataset.i)}
+});
+["b1","b2","b3"].forEach(id=>$(id).onclick=()=>openBorrow());
+$("bAdd").onclick=()=>{$("catList").innerHTML=CATS.map(c=>`<option value="${esc(c)}">`).join("");$("dAdd").showModal()};
+$("fA").onsubmit=e=>{e.preventDefault();const nb=[$("aT").value.trim(),$("aA").value.trim(),$("aC").value.trim()];
+  mine.push(nb);B.push(nb);put("bl_books",mine);cats();cat="All";q="";$("search").value="";
+  $("dAdd").close();$("fA").reset();draw();toast("Book added to the library");$("collection").scrollIntoView()};
+$("search").oninput=e=>{q=e.target.value.toLowerCase().trim();draw()};
+$("fB").onsubmit=e=>{e.preventDefault();const b=+$("selBook").value;if(out(b))return;
+  loans.unshift({b,s:$("stu").value.trim(),by:$("iss").value.trim(),due:$("due").value,ret:false});
+  put("bl_loans",loans);$("dBorrow").close();$("stu").value="";draw();toast("Borrowing record saved")};
+$("who").onclick=()=>{if(user){user="";put("bl_user","");draw();toast("Signed out")}else $("dName").showModal()};
+$("fN").onsubmit=e=>{e.preventDefault();user=$("nm").value.trim();put("bl_user",user);$("dName").close();draw();toast("Welcome, "+user+"!")};
+draw();
+</script>
+
+
+</body></html>
